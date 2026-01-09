@@ -1,0 +1,132 @@
+import React, { createContext, useContext, useState, ReactNode } from 'react';
+
+export type Screen = 
+  // Auth & Onboarding
+  | 'splash' | 'welcome' | 'login' | 'signup' | 'otp' | 'sso' | 'kyc'
+  | 'onboarding-income' | 'onboarding-expenses' | 'onboarding-method' | 'onboarding-bank'
+  | 'permission-notifications' | 'permission-biometrics'
+  // Main Tabs
+  | 'home' | 'transactions' | 'plan' | 'insights' | 'profile'
+  // Sub-screens
+  | 'transaction-detail' | 'add-transaction' | 'categories-manager'
+  | 'budgets' | 'bills' | 'bill-detail' | 'subscriptions' | 'sinking-funds' | 'debt-planner'
+  | 'monthly-report' | 'forecast' | 'goals' | 'export'
+  | 'accounts' | 'notifications-settings' | 'security' | 'data-controls' | 'help-center' | 'premium-upsell'
+  | 'demo-settings' | 'ai-coach'
+  // Multi-currency / Family (Premium)
+  | 'multi-currency' | 'family-sharing';
+
+interface DemoSettings {
+  darkMode: boolean;
+  premium: boolean;
+  bankConnected: boolean;
+  offline: boolean;
+}
+
+interface Toast {
+  id: string;
+  type: 'success' | 'warning' | 'error' | 'info';
+  message: string;
+}
+
+interface AppContextType {
+  currentScreen: Screen;
+  screenHistory: Screen[];
+  navigateTo: (screen: Screen, replace?: boolean) => void;
+  goBack: () => void;
+  activeTab: 'home' | 'transactions' | 'plan' | 'insights' | 'profile';
+  setActiveTab: (tab: 'home' | 'transactions' | 'plan' | 'insights' | 'profile') => void;
+  demoSettings: DemoSettings;
+  setDemoSettings: React.Dispatch<React.SetStateAction<DemoSettings>>;
+  showScreenMap: boolean;
+  setShowScreenMap: (show: boolean) => void;
+  toasts: Toast[];
+  showToast: (type: Toast['type'], message: string) => void;
+  removeToast: (id: string) => void;
+  isLoading: boolean;
+  setIsLoading: (loading: boolean) => void;
+  showBottomSheet: string | null;
+  setShowBottomSheet: (sheet: string | null) => void;
+}
+
+const AppContext = createContext<AppContextType | undefined>(undefined);
+
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [currentScreen, setCurrentScreen] = useState<Screen>('splash');
+  const [screenHistory, setScreenHistory] = useState<Screen[]>(['splash']);
+  const [activeTab, setActiveTab] = useState<'home' | 'transactions' | 'plan' | 'insights' | 'profile'>('home');
+  const [demoSettings, setDemoSettings] = useState<DemoSettings>({
+    darkMode: true,
+    premium: true,
+    bankConnected: true,
+    offline: false,
+  });
+  const [showScreenMap, setShowScreenMap] = useState(false);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [showBottomSheet, setShowBottomSheet] = useState<string | null>(null);
+
+  const navigateTo = (screen: Screen, replace = false) => {
+    if (replace) {
+      setScreenHistory([screen]);
+    } else {
+      setScreenHistory(prev => [...prev, screen]);
+    }
+    setCurrentScreen(screen);
+    
+    // Update active tab if navigating to main tab
+    if (['home', 'transactions', 'plan', 'insights', 'profile'].includes(screen)) {
+      setActiveTab(screen as any);
+    }
+  };
+
+  const goBack = () => {
+    if (screenHistory.length > 1) {
+      const newHistory = screenHistory.slice(0, -1);
+      setScreenHistory(newHistory);
+      setCurrentScreen(newHistory[newHistory.length - 1]);
+    }
+  };
+
+  const showToast = (type: Toast['type'], message: string) => {
+    const id = Date.now().toString();
+    setToasts(prev => [...prev, { id, type, message }]);
+    setTimeout(() => removeToast(id), 3000);
+  };
+
+  const removeToast = (id: string) => {
+    setToasts(prev => prev.filter(t => t.id !== id));
+  };
+
+  return (
+    <AppContext.Provider value={{
+      currentScreen,
+      screenHistory,
+      navigateTo,
+      goBack,
+      activeTab,
+      setActiveTab,
+      demoSettings,
+      setDemoSettings,
+      showScreenMap,
+      setShowScreenMap,
+      toasts,
+      showToast,
+      removeToast,
+      isLoading,
+      setIsLoading,
+      showBottomSheet,
+      setShowBottomSheet,
+    }}>
+      {children}
+    </AppContext.Provider>
+  );
+}
+
+export function useApp() {
+  const context = useContext(AppContext);
+  if (!context) {
+    throw new Error('useApp must be used within AppProvider');
+  }
+  return context;
+}
