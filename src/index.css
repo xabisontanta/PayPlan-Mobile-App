@@ -2,95 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Premium Dark Theme - Deep Black + Emerald */
+    --background: 0 0% 4%;
+    --background-elevated: 0 0% 8%;
+    --background-card: 0 0% 10%;
+    --foreground: 0 0% 98%;
+    
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+    --card-glass: 0 0% 12%;
+    
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+    
+    /* Premium Emerald Primary */
+    --primary: 160 84% 39%;
+    --primary-glow: 160 100% 45%;
+    --primary-foreground: 0 0% 4%;
+    
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 90%;
+    
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 55%;
+    
+    --accent: 160 84% 39%;
+    --accent-foreground: 0 0% 4%;
+    
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 4%;
+    
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 4%;
+    
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 160 84% 39%;
+    
+    --radius: 1rem;
+    
+    /* iOS Safe Areas */
+    --safe-area-top: 47px;
+    --safe-area-bottom: 34px;
+    
+    /* Glass Effects */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-glow: rgba(16, 185, 129, 0.15);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 30px rgba(16, 185, 129, 0.2);
+    --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+    --shadow-elevated: 0 8px 32px rgba(0, 0, 0, 0.5);
+    
+    /* Tab Bar */
+    --tab-bar-height: 84px;
+    --tab-bar-bg: rgba(10, 10, 10, 0.85);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+  }
+  
+  /* Light mode variant */
+  .light-mode {
+    --background: 0 0% 98%;
+    --background-elevated: 0 0% 95%;
+    --background-card: 0 0% 100%;
+    --foreground: 0 0% 8%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+    --card-glass: 0 0% 98%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+    
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 20%;
+    
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 45%;
+    
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    
+    --glass-bg: rgba(0, 0, 0, 0.02);
+    --glass-border: rgba(0, 0, 0, 0.06);
+    --tab-bar-bg: rgba(255, 255, 255, 0.9);
   }
 }
 
@@ -98,8 +105,302 @@ All colors MUST be HSL.
   * {
     @apply border-border;
   }
-
+  
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Glass Card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .glass-card-premium {
+    @apply glass-card;
+    box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  
+  .glass-card-glow {
+    @apply glass-card-premium;
+    box-shadow: var(--shadow-glow), var(--shadow-card);
+  }
+  
+  /* Emerald Edge Accent */
+  .emerald-edge {
+    @apply relative;
+  }
+  
+  .emerald-edge::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl;
+    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+  }
+  
+  /* Frosted Tab Bar */
+  .tab-bar {
+    background: var(--tab-bar-bg);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border-top: 0.5px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  /* iOS Typography */
+  .ios-title-large {
+    @apply text-[34px] font-bold tracking-tight leading-tight;
+  }
+  
+  .ios-title {
+    @apply text-[22px] font-semibold tracking-tight;
+  }
+  
+  .ios-headline {
+    @apply text-[17px] font-semibold;
+  }
+  
+  .ios-body {
+    @apply text-[17px] font-normal;
+  }
+  
+  .ios-callout {
+    @apply text-[16px] font-normal;
+  }
+  
+  .ios-subhead {
+    @apply text-[15px] font-normal;
+  }
+  
+  .ios-footnote {
+    @apply text-[13px] font-normal;
+  }
+  
+  .ios-caption {
+    @apply text-[12px] font-normal;
+  }
+  
+  .ios-caption2 {
+    @apply text-[11px] font-normal;
+  }
+  
+  /* Monospace Numbers */
+  .mono-numbers {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  
+  /* iOS Animations */
+  .ios-push-enter {
+    animation: ios-push-in 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  
+  .ios-push-exit {
+    animation: ios-push-out 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  
+  .ios-modal-enter {
+    animation: ios-modal-in 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  
+  .ios-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+  
+  /* Skeleton Loader */
+  .skeleton {
+    @apply relative overflow-hidden bg-muted rounded-lg;
+  }
+  
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.04), transparent);
+    animation: skeleton-shimmer 1.5s infinite;
+  }
+  
+  /* Glow Button */
+  .btn-primary-glow {
+    @apply relative px-6 py-3 rounded-xl font-semibold text-primary-foreground;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+    transition: all 0.2s ease;
+  }
+  
+  .btn-primary-glow:hover {
+    box-shadow: 0 6px 30px rgba(16, 185, 129, 0.5);
+    transform: translateY(-1px);
+  }
+  
+  .btn-primary-glow:active {
+    transform: translateY(0);
+  }
+  
+  /* Score Ring */
+  .score-ring {
+    background: conic-gradient(
+      hsl(var(--primary)) var(--progress, 0%),
+      hsl(var(--muted)) var(--progress, 0%)
+    );
+  }
+  
+  /* Bottom Sheet Grabber */
+  .sheet-grabber {
+    @apply w-9 h-1 rounded-full mx-auto mb-2;
+    background: rgba(255, 255, 255, 0.3);
+  }
+  
+  /* Active Tab Indicator */
+  .tab-active {
+    @apply text-primary;
+  }
+  
+  .tab-inactive {
+    @apply text-muted-foreground;
+  }
+  
+  /* List Item iOS Style */
+  .list-item-ios {
+    @apply flex items-center justify-between py-3 px-4;
+    border-bottom: 0.5px solid hsl(var(--border));
+  }
+  
+  .list-item-ios:last-child {
+    border-bottom: none;
+  }
+  
+  /* Input iOS Style */
+  .input-ios {
+    @apply w-full px-4 py-3 rounded-xl bg-secondary text-foreground ios-body;
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  
+  .input-ios:focus {
+    @apply outline-none;
+    border-color: hsl(var(--primary));
+  }
+  
+  /* Toggle iOS Style */
+  .toggle-ios {
+    @apply relative w-[51px] h-[31px] rounded-full cursor-pointer transition-colors duration-200;
+    background: hsl(var(--muted));
+  }
+  
+  .toggle-ios.active {
+    background: hsl(var(--primary));
+  }
+  
+  .toggle-ios::after {
+    content: '';
+    @apply absolute top-[2px] left-[2px] w-[27px] h-[27px] rounded-full bg-white shadow-md transition-transform duration-200;
+  }
+  
+  .toggle-ios.active::after {
+    transform: translateX(20px);
+  }
+  
+  /* Donut Chart Segment */
+  .donut-segment {
+    transition: stroke-dashoffset 0.6s ease-out;
+  }
+  
+  /* Alert Card Variants */
+  .alert-warning {
+    @apply glass-card border-l-4;
+    border-left-color: hsl(var(--warning));
+  }
+  
+  .alert-danger {
+    @apply glass-card border-l-4;
+    border-left-color: hsl(var(--destructive));
+  }
+  
+  .alert-success {
+    @apply glass-card border-l-4;
+    border-left-color: hsl(var(--success));
+  }
+}
+
+@layer utilities {
+  .safe-top {
+    padding-top: var(--safe-area-top);
+  }
+  
+  .safe-bottom {
+    padding-bottom: var(--safe-area-bottom);
+  }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes ios-push-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes ios-push-out {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-30%);
+    opacity: 0.5;
+  }
+}
+
+@keyframes ios-modal-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.5);
   }
 }
