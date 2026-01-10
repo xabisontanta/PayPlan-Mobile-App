@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
+import { Budget, budgets as initialBudgets } from '@/data/mockData';
 
 export type Screen = 
   // Auth & Onboarding
@@ -47,6 +48,9 @@ interface AppContextType {
   setIsLoading: (loading: boolean) => void;
   showBottomSheet: string | null;
   setShowBottomSheet: (sheet: string | null) => void;
+  // Budget management
+  budgetList: Budget[];
+  updateBudget: (id: string, updates: Partial<Budget>) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -65,6 +69,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [showBottomSheet, setShowBottomSheet] = useState<string | null>(null);
+  const [budgetList, setBudgetList] = useState<Budget[]>(initialBudgets);
+
+  const updateBudget = (id: string, updates: Partial<Budget>) => {
+    setBudgetList(prev => prev.map(b => b.id === id ? { ...b, ...updates } : b));
+  };
 
   const navigateTo = (screen: Screen, replace = false) => {
     if (replace) {
@@ -117,6 +126,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setIsLoading,
       showBottomSheet,
       setShowBottomSheet,
+      budgetList,
+      updateBudget,
     }}>
       {children}
     </AppContext.Provider>
