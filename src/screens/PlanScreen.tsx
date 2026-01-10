@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { useApp } from '@/contexts/AppContext';
-import { Budget, bills, subscriptions, sinkingFunds, debts, formatCurrency } from '@/data/mockData';
+import { useApp, Budget } from '@/contexts/AppContext';
+import { bills, subscriptions, sinkingFunds, debts, formatCurrency } from '@/data/mockData';
 import { ChevronRight, Calendar, CreditCard, PiggyBank, Landmark, Check, Clock, AlertCircle, Lock, Plus } from 'lucide-react';
 import { EditBudgetSheet } from '@/components/EditBudgetSheet';
 import { AddBudgetSheet } from '@/components/AddBudgetSheet';
