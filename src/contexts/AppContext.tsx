@@ -51,6 +51,7 @@ interface AppContextType {
   // Budget management
   budgetList: Budget[];
   updateBudget: (id: string, updates: Partial<Budget>) => void;
+  addBudget: (budget: Omit<Budget, 'id' | 'spent'>) => void;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -73,6 +74,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const updateBudget = (id: string, updates: Partial<Budget>) => {
     setBudgetList(prev => prev.map(b => b.id === id ? { ...b, ...updates } : b));
+  };
+
+  const addBudget = (budget: Omit<Budget, 'id' | 'spent'>) => {
+    const newBudget: Budget = {
+      ...budget,
+      id: Date.now().toString(),
+      spent: 0,
+    };
+    setBudgetList(prev => [...prev, newBudget]);
   };
 
   const navigateTo = (screen: Screen, replace = false) => {
@@ -128,6 +138,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setShowBottomSheet,
       budgetList,
       updateBudget,
+      addBudget,
     }}>
       {children}
     </AppContext.Provider>
