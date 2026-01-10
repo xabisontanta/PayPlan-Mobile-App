@@ -1,5 +1,25 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { Budget, budgets as initialBudgets } from '@/data/mockData';
+
+// Define Budget interface here to avoid circular dependency
+export interface Budget {
+  id: string;
+  name: string;
+  category: string;
+  icon: string;
+  allocated: number;
+  spent: number;
+  color: string;
+}
+
+// Initial budgets data
+const initialBudgets: Budget[] = [
+  { id: '1', name: 'Groceries', category: 'groceries', icon: '🛒', allocated: 6000, spent: 2816.70, color: '#10b981' },
+  { id: '2', name: 'Transport', category: 'transport', icon: '🚗', allocated: 3000, spent: 1106.00, color: '#3b82f6' },
+  { id: '3', name: 'Dining Out', category: 'dining', icon: '🍽️', allocated: 2000, spent: 641.50, color: '#f59e0b' },
+  { id: '4', name: 'Entertainment', category: 'entertainment', icon: '🎬', allocated: 1500, spent: 1147.99, color: '#8b5cf6' },
+  { id: '5', name: 'Shopping', category: 'shopping', icon: '🛍️', allocated: 2500, spent: 1599.00, color: '#ec4899' },
+  { id: '6', name: 'Utilities', category: 'utilities', icon: '📱', allocated: 4000, spent: 1399.00, color: '#06b6d4' },
+];
 
 export type Screen = 
   // Auth & Onboarding

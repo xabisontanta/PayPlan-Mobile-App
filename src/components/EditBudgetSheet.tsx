@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
-import { Budget, formatCurrency } from '@/data/mockData';
-import { useApp } from '@/contexts/AppContext';
+import { formatCurrency } from '@/data/mockData';
+import { useApp, Budget } from '@/contexts/AppContext';
 
 interface EditBudgetSheetProps {
   budget: Budget | null;
