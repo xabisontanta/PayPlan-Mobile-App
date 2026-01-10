@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { useApp } from '@/contexts/AppContext';
-import { budgets, bills, subscriptions, sinkingFunds, debts, formatCurrency } from '@/data/mockData';
+import { Budget, bills, subscriptions, sinkingFunds, debts, formatCurrency } from '@/data/mockData';
 import { ChevronRight, Calendar, CreditCard, PiggyBank, Landmark, Check, Clock, AlertCircle, Lock } from 'lucide-react';
+import { EditBudgetSheet } from '@/components/EditBudgetSheet';
 
 type PlanTab = 'overview' | 'budgets' | 'bills' | 'subscriptions' | 'sinking' | 'debt';
 
 export function PlanScreen() {
-  const { navigateTo, demoSettings } = useApp();
+  const { navigateTo, demoSettings, budgetList } = useApp();
   const [activeTab, setActiveTab] = useState<PlanTab>('overview');
+  const [editingBudget, setEditingBudget] = useState<Budget | null>(null);
 
   const tabs: { id: PlanTab; label: string; icon: any }[] = [
     { id: 'overview', label: 'Overview', icon: null },
@@ -18,8 +20,8 @@ export function PlanScreen() {
     { id: 'debt', label: 'Debt', icon: null },
   ];
 
-  const totalBudget = budgets.reduce((sum, b) => sum + b.allocated, 0);
-  const totalSpent = budgets.reduce((sum, b) => sum + b.spent, 0);
+  const totalBudget = budgetList.reduce((sum, b) => sum + b.allocated, 0);
+  const totalSpent = budgetList.reduce((sum, b) => sum + b.spent, 0);
   const unpaidBills = bills.filter(b => !b.isPaid);
   const monthlySubscriptions = subscriptions.filter(s => s.isActive && s.frequency === 'monthly').reduce((sum, s) => sum + s.amount, 0);
 
@@ -155,15 +157,15 @@ export function PlanScreen() {
 
         {activeTab === 'budgets' && (
           <div className="space-y-3 py-4">
-            {budgets.map((budget) => {
+            {budgetList.map((budget) => {
               const percentage = (budget.spent / budget.allocated) * 100;
               const isOverBudget = percentage > 100;
               
               return (
                 <button 
                   key={budget.id}
-                  onClick={() => navigateTo('budgets')}
-                  className="w-full glass-card p-4"
+                  onClick={() => setEditingBudget(budget)}
+                  className="w-full glass-card p-4 active:scale-[0.98] transition-transform"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <div 
@@ -172,7 +174,7 @@ export function PlanScreen() {
                     >
                       {budget.icon}
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1 text-left">
                       <p className="ios-body">{budget.name}</p>
                       <p className="ios-caption text-muted-foreground">
                         {formatCurrency(budget.spent)} / {formatCurrency(budget.allocated)}
@@ -380,6 +382,13 @@ export function PlanScreen() {
           </div>
         )}
       </div>
+
+      {/* Edit Budget Sheet */}
+      <EditBudgetSheet 
+        budget={editingBudget}
+        isOpen={editingBudget !== null}
+        onClose={() => setEditingBudget(null)}
+      />
     </div>
   );
 }
