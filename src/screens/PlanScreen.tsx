@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useApp } from '@/contexts/AppContext';
 import { Budget, bills, subscriptions, sinkingFunds, debts, formatCurrency } from '@/data/mockData';
-import { ChevronRight, Calendar, CreditCard, PiggyBank, Landmark, Check, Clock, AlertCircle, Lock } from 'lucide-react';
+import { ChevronRight, Calendar, CreditCard, PiggyBank, Landmark, Check, Clock, AlertCircle, Lock, Plus } from 'lucide-react';
 import { EditBudgetSheet } from '@/components/EditBudgetSheet';
+import { AddBudgetSheet } from '@/components/AddBudgetSheet';
 
 type PlanTab = 'overview' | 'budgets' | 'bills' | 'subscriptions' | 'sinking' | 'debt';
 
@@ -10,6 +11,7 @@ export function PlanScreen() {
   const { navigateTo, demoSettings, budgetList } = useApp();
   const [activeTab, setActiveTab] = useState<PlanTab>('overview');
   const [editingBudget, setEditingBudget] = useState<Budget | null>(null);
+  const [showAddBudget, setShowAddBudget] = useState(false);
 
   const tabs: { id: PlanTab; label: string; icon: any }[] = [
     { id: 'overview', label: 'Overview', icon: null },
@@ -157,6 +159,17 @@ export function PlanScreen() {
 
         {activeTab === 'budgets' && (
           <div className="space-y-3 py-4">
+            {/* Add Budget Button */}
+            <button
+              onClick={() => setShowAddBudget(true)}
+              className="w-full glass-card p-4 border-2 border-dashed border-primary/30 hover:border-primary/50 transition-colors flex items-center justify-center gap-2"
+            >
+              <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+                <Plus className="w-5 h-5 text-primary" />
+              </div>
+              <span className="ios-body text-primary font-medium">Add New Budget</span>
+            </button>
+
             {budgetList.map((budget) => {
               const percentage = (budget.spent / budget.allocated) * 100;
               const isOverBudget = percentage > 100;
@@ -388,6 +401,12 @@ export function PlanScreen() {
         budget={editingBudget}
         isOpen={editingBudget !== null}
         onClose={() => setEditingBudget(null)}
+      />
+
+      {/* Add Budget Sheet */}
+      <AddBudgetSheet 
+        isOpen={showAddBudget}
+        onClose={() => setShowAddBudget(false)}
       />
     </div>
   );
